@@ -2,11 +2,11 @@ use itertools::Itertools;
 use std::collections::HashMap;
 
 fn part1() {
-    let mut map = HashMap::<u32, u32>::new();
+    let mut map = HashMap::<usize, usize>::new();
 
     let numbers = include_str!("./input.txt")
         .split('\n')
-        .filter_map(|x| x.parse::<u32>().ok());
+        .filter_map(|x| x.parse::<usize>().ok());
 
     numbers.for_each(|x| match map.get_mut(&x) {
         Some(v) => *v += 1,
@@ -22,16 +22,16 @@ fn part1() {
             .rev()
             .take(3)
             .map(|(k, _)| *k)
-            .product::<u32>()
+            .product::<usize>()
     );
 }
 
 fn part2() {
-    let mut map = HashMap::<u32, u32>::new();
+    let mut map = HashMap::<usize, usize>::new();
 
     let numbers = include_str!("./input.txt")
         .split('\n')
-        .filter_map(|x| x.parse::<u32>().ok());
+        .filter_map(|x| x.parse::<usize>().ok());
 
     numbers.for_each(|x| match map.get_mut(&x) {
         Some(v) => *v += 1,
@@ -46,7 +46,7 @@ fn part2() {
             .sorted_by(|first, second| first.1.cmp(second.1))
             .take(3)
             .map(|(k, _)| *k)
-            .product::<u32>()
+            .product::<usize>()
     );
 }
 
